@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raps AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f7f8fa;
+ color:#171717;
+}
+header{
+ height:70px;
+ background:white;
+ border-bottom:1px solid #eee;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 6%;
+}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:#6755e8}
+main{max-width:1000px;margin:45px auto;padding:0 20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:34px;margin-bottom:10px}
+.hero p{color:#777}
+.panel{
+ background:white;
+ border:1px solid #e8e8e8;
+ border-radius:18px;
+ padding:25px;
+ box-shadow:0 5px 25px #00000008;
+}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tab{
+ flex:1;padding:14px;border:1px solid #ddd;
+ background:white;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+.tab.active{background:#eeeaff;color:#6755e8;border-color:#6755e8}
+label{display:block;font-weight:bold;margin:18px 0 10px}
+textarea{
+ width:100%;height:120px;padding:15px;
+ border:1px solid #ddd;border-radius:10px;
+ font:inherit;resize:vertical;
+}
+.upload{
+ border:2px dashed #ccc;border-radius:12px;
+ padding:30px;text-align:center;
+ cursor:pointer;color:#777;
+}
+.upload input{display:none}
+.upload img{max-width:100%;max-height:220px;border-radius:10px}
+.generate{
+ width:100%;padding:16px;margin-top:22px;
+ border:0;border-radius:11px;
+ background:#6755e8;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+.generate:hover{background:#5140ce}
+.preview{
+ margin-top:25px;padding:20px;
+ border:1px solid #eee;border-radius:12px;
+ text-align:center;color:#888;
+}
+.preview video{max-width:100%;border-radius:10px}
+.hidden{display:none}
+footer{text-align:center;padding:35px;color:#999;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">RAPS <span>AI STUDIO</span></div>
+ <div>AI Video Generator</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Create Your AI Video</h1>
+  <p>Ubah ide dan gambar menjadi video menggunakan AI.</p>
+ </section>
+
+ <section class="panel">
+  <div class="tabs">
+   <button class="tab active" id="textTab" onclick="changeMode('text')">
+    Text to Video
+   </button>
+   <button class="tab" id="imageTab" onclick="changeMode('image')">
+    Image to Video
+   </button>
+  </div>
+
+  <label for="prompt">Deskripsikan video yang ingin dibuat</label>
+  <textarea id="prompt" placeholder="Contoh: A cinematic video of a beautiful sunset over the ocean, realistic lighting..."></textarea>
+
+  <div id="imageUpload" class="hidden">
+   <label>Upload gambar referensi</label>
+   <label class="upload" for="file">
+    <input type="file" id="file" accept="image/*">
+    <div id="uploadText">
+     <h2>＋</h2>
+     Klik untuk memilih gambar
+     <p>Format JPG, PNG atau WEBP</p>
+    </div>
+    <img id="imagePreview" class="hidden" alt="Preview gambar">
+   </label>
+  </div>
+
+  <button class="generate" onclick="generateVideo()">
+   ✨ Generate Video
+  </button>
+
+  <div class="preview" id="result">
+   <h3>Video Preview</h3>
+   <p>Hasil video AI kamu akan muncul di sini.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ © 2026 Raps AI Studio. All rights reserved.
+</footer>
+
+<script>
+let mode = "text";
+
+function changeMode(value){
+ mode=value;
+ document.getElementById("textTab").classList.toggle("active",value==="text");
+ document.getElementById("imageTab").classList.toggle("active",value==="image");
+ document.getElementById("imageUpload").classList.toggle("hidden",value!=="image");
+}
+
+document.getElementById("file").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ const preview=document.getElementById("imagePreview");
+ preview.src=url;
+ preview.classList.remove("hidden");
+ document.getElementById("uploadText").classList.add("hidden");
+});
+
+function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const file=document.getElementById("file").files[0];
+
+ if(!prompt){
+  alert("Silakan masukkan deskripsi video terlebih dahulu.");
+  return;
+ }
+ if(mode==="image"&&!file){
+  alert("Silakan upload gambar terlebih dahulu.");
+  return;
+ }
+
+ alert("Tampilan Raps AI Studio sudah siap! Mesin AI belum dihubungkan. Tahap berikutnya adalah memasang backend dan API video AI.");
+}
+</script>
+
+</body>
+</html>
